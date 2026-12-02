@@ -69,7 +69,7 @@ body.precision-drawing .map-command-control{display:none!important}
 .header-actions{display:flex;align-items:center;gap:8px}.header-actions form{margin:0}.header-link,.logout-btn{min-height:auto;padding:7px 9px;font-size:12px;background:#1b3943;border:1px solid #4b7884;border-radius:7px;color:#fff;text-decoration:none}.user-chip{font-size:12px;color:#b9d6da}.project-row{display:grid;grid-template-columns:1fr auto;gap:7px;margin:7px 0}.project-row select,.project-row input{width:100%;min-width:0;padding:9px;border-radius:6px;border:1px solid #53727b;background:#17333e;color:#fff}.project-actions{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}.project-meta{margin-top:7px;font-size:12px;color:#aac3c8}@media(max-width:720px){.header-actions>small,.user-chip,.admin-link{display:none}.header-link,.logout-btn{padding:6px 7px}.project-actions{grid-template-columns:1fr 1fr}}
 a.user-chip{text-decoration:none}a.user-chip:hover{text-decoration:underline}.element-list{max-height:260px;overflow:auto;margin-top:6px;font-size:12px}.element-row{display:grid;grid-template-columns:minmax(0,1fr);gap:3px;padding:5px 0;border-bottom:1px solid #294650}.element-row input{width:100%;min-width:0;padding:5px 6px;border-radius:5px;border:1px solid #53727b;background:#17333e;color:#fff;font-size:12px}.element-row span{color:#aac3c8;font-size:11px;font-variant-numeric:tabular-nums}
 .pf-card{margin-top:8px;padding:10px;border-radius:8px;background:#0f2730;border:1px solid #31515a;font-size:12px;line-height:1.5}.pf-card b{font-size:13px}.pf-card .pf-row{color:#aac3c8}.pf-card .pf-badge{display:inline-block;padding:1px 7px;border-radius:999px;font-size:11px;color:#081318;margin-left:4px}.pf-card .pf-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}.pf-card .pf-actions button{padding:7px 6px;font-size:12px}.pf-card a{color:#7fe0d5}
-</style><link rel="stylesheet" href="/assets/geocad-shell.css?v=20261202-actions-1"></head><body>
+</style><link rel="stylesheet" href="/assets/geocad-shell.css?v=20261202-point-1"></head><body>
 <header id="appHeader" class="app-header">
   <div class="app-header-row">
     <button type="button" id="brandHome" class="brand-home" aria-label="GeoCAD · apri il pannello progetto">
@@ -131,6 +131,7 @@ a.user-chip{text-decoration:none}a.user-chip:hover{text-decoration:underline}.el
 </section>
 <section class="workspace-section" id="workspace-gps" data-workspace-panel="gps" hidden><h2>GPS</h2><button id="locate" class="full" disabled>◎ La mia posizione</button><div id="gpsinfo" class="hint">Dopo il caricamento puoi centrare la mappa sul GPS.</div>
 </section>
+<section class="workspace-section" id="workspace-point" data-workspace-panel="point" hidden><div id="pointDetails"><p class="hint">Seleziona un punto sulla mappa per consultarne gli attributi.</p></div></section>
 <section class="workspace-section" id="workspace-drawing" data-workspace-panel="drawing" hidden><h2>Disegno CAD</h2><div class="tools"><button data-tool="point" disabled>⊕ Punto</button><button data-tool="line" disabled>╱ Linea</button><button data-tool="polygon" disabled>⬡ Poligono</button><button data-tool="delete" disabled>⌫ Elimina punto</button><button id="clear" disabled>⌫ Cancella tutto</button></div><div id="count" class="hint">0 elementi</div><div id="elementList" class="element-list"></div><button id="csvImport" class="full" disabled>Importa punti CSV</button><input id="csvFile" type="file" accept=".csv,.txt,text/csv,text/plain" hidden><div id="csvInfo" class="hint">Colonne NOME;EST;NORD;QUOTA in UTM 32/33, oppure NOME;LAT;LON in gradi.</div>
 </section>
 <section class="workspace-section" id="workspace-exports" data-workspace-panel="exports" hidden><h2>Esportazione TOKNAV</h2><button id="toknavProject" class="full" disabled>Esporta progetto TokNav</button><div id="toknavInfo" class="hint">Con Chrome o Edge su computer scegli direttamente la cartella T Survey 2.0 / Project; sugli altri browser, telefono compreso, scarichi uno ZIP da estrarre lì.</div><button id="csv" class="full" disabled>Esporta punti CSV</button><button id="dxf" class="full" disabled>Esporta disegno DXF</button><button id="geojson" class="full" disabled>Salva GeoJSON</button>
@@ -149,6 +150,7 @@ a.user-chip{text-decoration:none}a.user-chip:hover{text-decoration:underline}.el
 <div id="status" class="status">Caricamento Google Maps…</div>
 <script src="https://cdn.jsdelivr.net/npm/proj4@2.12.1/dist/proj4.js"></script>
 <script src="assets/geocad-toknav-state.js?v=20261202-1"></script>
+<script src="assets/geocad-point-details.js?v=20261202-point-1"></script>
 <script>
 proj4.defs('EPSG:3857','+proj=merc +a=6378137 +b=6378137 +lat_ts=0 +lon_0=0 +x_0=0 +y_0=0 +k=1 +units=m +nadgrids=@null +wktext +no_defs');
 proj4.defs('EPSG:25832','+proj=utm +zone=32 +ellps=GRS80 +units=m +no_defs +type=crs');
@@ -1002,6 +1004,7 @@ function createPointFeature(p,opts={}){
       return;
     }
     const pointIndex=features.filter(f=>f.type==='point').indexOf(feature)+1;
+    showPointDetails(feature);
     if(pointIndex>0)status('Punto '+pointIndex+' selezionato · trascinalo per spostarlo oppure usa "Elimina punto".');
   });
   obj.addListener('dragstart',()=>status('Sposta il punto e rilascialo: verrà cercato nuovamente lo snap.'));
@@ -1015,6 +1018,7 @@ function createPointFeature(p,opts={}){
     const moved=await snapPosition(rawDrop);
     obj.setPosition(moved.position);
     feature.path[0]=moved.position;
+    if(window.GeoCADPointDetails.selected===feature)showPointDetails(feature,false);
     status(snapStatus('Punto aggiornato',moved));
   });
 
@@ -1394,7 +1398,14 @@ function finishShape(){
   updateCount();
   status((shape.type==='polygon'?'Poligono chiuso · ':'Linea terminata · ')+measureText(liveFeatureData(shape)));
 }
-function updateCount(){$('count').textContent=features.length+' elementi';renderElementList()}
+function showPointDetails(feature,open=true){
+  const data=liveFeatureData(feature);
+  if(!data)return;
+  const zone=exportZone(features.map(liveFeatureData).filter(Boolean));
+  window.GeoCADPointDetails.show(feature,{position:data.path[0],utm:utm(data.path[0],zone),zone,
+    index:features.filter(f=>f.type==='point').indexOf(feature)+1,project:window.GeoCADTokNavState.project},open);
+}
+function updateCount(){if(window.GeoCADPointDetails.selected&&!features.includes(window.GeoCADPointDetails.selected))window.GeoCADPointDetails.clear();$('count').textContent=features.length+' elementi';renderElementList()}
 $('clear').onclick=()=>{if(features.length&&!confirm('Cancellare tutti gli elementi dalla mappa?'))return;clearDrawingSilently();status('Disegni cancellati.')};
 // Un solo fuso per esportazione, dalla longitudine media dei vertici: convenzione italiana,
 // 32 a ovest di 12°E e 33 a est (Salento compreso, fuso 33 esteso).
@@ -1407,6 +1418,7 @@ function clearDrawingSilently(){
   features.forEach(f=>f.obj?.setMap&&f.obj.setMap(null));
   features=[];
   window.GeoCADTokNavState.clear();
+  window.GeoCADPointDetails.clear();
   updateCount();
   renumberPointMarkers();
 }
@@ -1774,11 +1786,20 @@ $('dxf').onclick=()=>{
 $('geojson').onclick=()=>{const gj={type:'FeatureCollection',features:features.map(liveFeatureData).filter(Boolean).map(f=>({type:'Feature',properties:f.type==='point'?{name:f.name||null,h:f.h||0,...window.GeoCADTokNavState.geoJSONFields(f)}:{},geometry:{type:f.type==='point'?'Point':f.type==='line'?'LineString':'Polygon',coordinates:f.type==='point'?[f.path[0].lng,f.path[0].lat]:f.type==='polygon'?[f.path.map(p=>[p.lng,p.lat]).concat([[f.path[0].lng,f.path[0].lat]])]:f.path.map(p=>[p.lng,p.lat])}}))};dl('phillo_geocad.geojson',JSON.stringify(gj,null,2),'application/geo+json')};
 // --- Bozza locale e modifiche non salvate ---
 // La bozza resta solo in questo browser: protegge il disegno da ricaricamenti, sessioni scadute e chiusure.
-const DRAFT_KEY='geocad-draft:'+<?= json_encode((string)($currentUser['username'] ?? ''), JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) ?>;
+const LEGACY_DRAFT_KEY='geocad-draft:'+<?= json_encode((string)($currentUser['username'] ?? ''), JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) ?>;
+const DRAFT_KEY='geocad-production-draft:'+LEGACY_DRAFT_KEY;
 let savedSnapshot='[]',draftJson='',lastSeenJson='';
 function featuresJson(){return JSON.stringify(features.map(liveFeatureData).filter(Boolean))}
 function hasUnsavedChanges(){return !!map&&featuresJson()!==savedSnapshot}
-function readDraft(){try{return JSON.parse(localStorage.getItem(DRAFT_KEY)||'null')}catch{return null}}
+function readDraft(){try{
+  const saved=localStorage.getItem(DRAFT_KEY);
+  if(saved)return JSON.parse(saved);
+  const legacy=localStorage.getItem(LEGACY_DRAFT_KEY),draft=JSON.parse(legacy||'null');
+  if(draft?.data&&!draft.data.toknavImport){
+    localStorage.setItem(DRAFT_KEY,legacy);localStorage.removeItem(LEGACY_DRAFT_KEY);return draft;
+  }
+  return null;
+}catch{return null}}
 function dropDraft(){draftJson='';try{localStorage.removeItem(DRAFT_KEY)}catch{}}
 function markSaved(json){savedSnapshot=json;if(featuresJson()===json)dropDraft()}
 function saveDraft(json=featuresJson()){
@@ -1876,7 +1897,7 @@ function renderElementList(){
       input.placeholder='P'+n;
       input.maxLength=40;
       input.title='Nome del punto (vuoto = P'+n+')';
-      input.onchange=()=>{f.name=cleanPointName(input.value);input.value=f.name;renumberPointMarkers()};
+      input.onchange=()=>{f.name=cleanPointName(input.value);input.value=f.name;renumberPointMarkers();if(window.GeoCADPointDetails.selected===f)showPointDetails(f,false)};
       const q=utm(d.path[0],zone);
       info.textContent=q[0].toFixed(2)+' / '+q[1].toFixed(2)+(f.h?' · q '+fmtNum(f.h):'');
       row.append(input,info);
@@ -2159,4 +2180,4 @@ window.addEventListener('geocad:layout',()=>requestAnimationFrame(()=>{if(map&&w
 <div id="helpGuide" class="help-content"><dl><dt>Progetto</dt><dd>Crea, apri o salva il lavoro. I progetti salvati sono associati al tuo account.</dd><dt>Disegno</dt><dd>Inserisci punti, linee e poligoni. Sul computer fai doppio clic per terminare; sul telefono usa il mirino e il pulsante Termina.</dd><dt>Catasto</dt><dd>Attiva la cartografia, cerca una particella o visualizza i punti fiduciali di un foglio.</dd><dt>Esporta</dt><dd>Porta il lavoro in TokNav oppure scarica punti CSV, disegno DXF e GeoJSON.</dd></dl></div>
 <div id="helpAbout" class="help-content" hidden><div class="help-product">Phillo GeoCAD</div><p>Cartografia, disegno e preparazione dei rilievi.</p><p><strong>Fonti cartografiche</strong><br>Google Maps · Agenzia delle Entrate<br>Indice catastale OnData · CC BY 4.0</p><p>I punti fiduciali mostrano coordinate calcolate da GeoCAD e la relativa classe di precisione; le coordinate non sono ufficiali.</p></div>
 </dialog>
-<script src="/assets/geocad-menu.js?v=20261202-menu-only-1" defer></script></body></html>
+<script src="/assets/geocad-menu.js?v=20261202-point-1" defer></script></body></html>

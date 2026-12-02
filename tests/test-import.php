@@ -78,5 +78,6 @@ check(tn_commit_stage($db,$testRoot,1,'session-one',$token,'Campo')['project']['
 $s=tn_stage_upload($sample,$testRoot,1,'session-one'); $t=$s['analysis_token']; $file=$testRoot.'/u1/'.$t.'/stage.json'; $m=json_decode(file_get_contents($file),true);$m['expires']=0;tn_write($file,$m);
 rejects(fn()=>tn_commit_stage($db,$testRoot,1,'session-one',$t,'Scaduto'),'anteprima scaduta non importata');
 $oversize=$p; $oversize['large']=str_repeat('x',1500001); rejects(fn()=>tn_save_new_project($db,1,'Troppo',$oversize),'payload oltre limite rifiutato');
+file_put_contents($testRoot.'/project.json',tn_json($saved));
 $result=['passed'=>count($passed),'checks'=>$passed,'sample_sha256'=>$before];
 file_put_contents($testRoot.'/result.json',tn_json($result)); echo tn_json($result).PHP_EOL;

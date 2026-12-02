@@ -27,3 +27,11 @@ Il selettore dei progetti occupa la riga intera. Sotto sono allineati Apri, Nuov
 ## Comandi nel menu
 
 Usare Progetto → Importa progetto TokNav / T Survey oppure Progetto → Fotografie TokNav. I due comandi non sono duplicati nel pannello laterale. Le fotografie si riferiscono al progetto TokNav attualmente aperto; per un progetto privo di archivio viene mostrata l’indicazione di aprirne uno importato.
+
+## Attributi punto e produzione
+
+Il clic su un marker apre il pannello a sinistra anche per i progetti precedenti. Le coordinate attuali UTM ETRS89 sono separate dai valori originali TokNav. I dati GNSS sono mostrati solo quando presenti. Le foto sono filtrate sui collegamenti attivi al source_id del punto; nessuna foto viene assegnata in base alla sola vicinanza o al nome.
+
+Pubblicata la versione 0.7 sul sito cPanel: CampoSAnna importato nel database ufficiale e riaperto con 13 punti e 3 fotografie. La prova su telefono fisico resta da eseguire.
+
+Verifica della scheda: eseguire prima il test importazione, che scrive project.json nella directory privata dei risultati, poi `node tests/test-point-details.mjs /percorso/risultati/project.json`.

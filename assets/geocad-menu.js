@@ -4,7 +4,7 @@
   const panelNames = {
     projects: 'Progetto', map: 'Base cartografica', search: 'Ricerca',
     fiducials: 'Punti fiduciali', cadastre: 'Catasto', gps: 'Posizione GPS',
-    drawing: 'Disegno', exports: 'Esportazione'
+    drawing: 'Disegno', exports: 'Esportazione', point: 'Attributi punto'
   };
   let currentPanel = 'projects';
   let openedMenu = null;

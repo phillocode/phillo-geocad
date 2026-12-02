@@ -134,3 +134,15 @@ body.panel-collapsed .status{left:14px;max-width:calc(100% - 28px)}
 #sidepanel .project-row.project-selector{grid-template-columns:minmax(0,1fr)}
 #sidepanel .project-actions{grid-template-columns:repeat(3,minmax(0,1fr))}
 #sidepanel .project-actions button{min-width:0;padding-left:6px;padding-right:6px;white-space:nowrap}
+
+/* Scheda del punto selezionato sulla mappa. */
+#sidepanel .point-detail-name{font-size:18px;letter-spacing:0;text-transform:none;color:#f1fff5;overflow-wrap:anywhere}
+#pointDetails h3{font-size:12px;margin:20px 0 10px;color:#dcf2e3}
+.point-attributes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:7px 10px;font-size:12px;margin:10px 0}
+.point-attributes dt{color:#c4ddce;overflow-wrap:anywhere}
+.point-attributes dd{margin:0;color:#f5fff8;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#pointDetails a{color:#c4f6db;text-underline-offset:3px;font-size:12px}
+.point-moved{padding:9px;border:1px solid #c8b56b;border-radius:6px;color:#fff0bb;font-size:11px;line-height:1.5}
+.point-photo{margin:12px 0;padding:8px;border:1px solid #507e65;border-radius:8px;background:#1a4938}
+.point-photo img{display:block;width:100%;height:auto;max-height:240px;object-fit:contain;border-radius:4px;background:#123a2e}
+.point-photo figcaption{font-size:11px;margin-top:7px;color:#c4ddce;overflow-wrap:anywhere}

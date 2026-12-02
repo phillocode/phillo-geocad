@@ -1,5 +1,5 @@
 {
-  "version": "0.6",
+  "version": "0.7",
   "date": "2026-12-02",
   "base": "Copia ufficiale cPanel /geocad/",
   "verification": "Due acquisizioni indipendenti con SHA-256 identico",
@@ -15,7 +15,11 @@
     "Importazione TokNav/T Survey",
     "Galleria fotografica privata",
     "Apri/Nuovo/Elimina su una riga",
-    "Comandi TokNav disponibili solo nel menu a scomparsa"
+    "Comandi TokNav disponibili solo nel menu a scomparsa",
+    "Scheda attributi punto con foto associate",
+    "Bozze produzione separate dall’area di prova"
   ],
-  "automatic_vercel_deployments": false
+  "automatic_vercel_deployments": false,
+  "published_url": "https://geocad.rilievogps.it/",
+  "production_files_verified": 17
 }
