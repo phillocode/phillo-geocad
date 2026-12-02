@@ -1,0 +1,25 @@
+# Blocca lo scaricamento di file nascosti, di servizio e di backup.
+# PHP e LiteSpeed continuano a leggerli: cambia solo l'accesso dal web.
+<FilesMatch "(^\.|\.(md|sql|ini|bak|log)$|_OFF$|~$)">
+    Require all denied
+</FilesMatch>
+
+# Limiti PHP applicativi per importazione ZIP TokNav.
+<IfModule lsapi_module>
+ php_value upload_max_filesize 64M
+ php_value post_max_size 70M
+ php_value memory_limit 256M
+ php_value max_execution_time 120
+</IfModule>
+<IfModule LiteSpeed>
+ php_value upload_max_filesize 64M
+ php_value post_max_size 70M
+ php_value memory_limit 256M
+ php_value max_execution_time 120
+</IfModule>
+<IfModule php_module>
+ php_value upload_max_filesize 64M
+ php_value post_max_size 70M
+ php_value memory_limit 256M
+ php_value max_execution_time 120
+</IfModule>

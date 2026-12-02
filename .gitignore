@@ -1,0 +1,35 @@
+# Configurazione operativa e credenziali
+/config/config.php
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+# Progetti, misure, foto e archivi privati
+/data/
+/uploads/
+/geocad-private/
+/private/
+/work/
+/outputs/
+/_toknav-test-*/
+*.sqlite
+*.sqlite-*
+*.db
+*.SDA
+*.sda
+*.raw
+*.RAW
+*.rw5
+*.RW5
+*.zip
+*.log
+thumb-*.jpg
+# Configurazioni specifiche generate dall'hosting
+/php.ini
+/.user.ini*
+# Ambiente locale
+.DS_Store
+Thumbs.db
+.vercel/
+node_modules/

@@ -1,0 +1,20 @@
+{
+  "version": "0.5",
+  "date": "2026-12-02",
+  "base": "Copia ufficiale cPanel /geocad/",
+  "verification": "Due acquisizioni indipendenti con SHA-256 identico",
+  "excluded_operational_files": [
+    "config/config.php",
+    "data/",
+    ".well-known/",
+    "php.ini",
+    ".user.ini_OFF"
+  ],
+  "prior_github_commit": "db96b17f52ccb342ac915adb0a79ea9c57a6320d",
+  "changes": [
+    "Importazione TokNav/T Survey",
+    "Galleria fotografica privata",
+    "Apri/Nuovo/Elimina su una riga"
+  ],
+  "automatic_vercel_deployments": false
+}
