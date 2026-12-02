@@ -1,5 +1,5 @@
 {
-  "version": "0.5",
+  "version": "0.6",
   "date": "2026-12-02",
   "base": "Copia ufficiale cPanel /geocad/",
   "verification": "Due acquisizioni indipendenti con SHA-256 identico",
@@ -14,7 +14,8 @@
   "changes": [
     "Importazione TokNav/T Survey",
     "Galleria fotografica privata",
-    "Apri/Nuovo/Elimina su una riga"
+    "Apri/Nuovo/Elimina su una riga",
+    "Comandi TokNav disponibili solo nel menu a scomparsa"
   ],
   "automatic_vercel_deployments": false
 }

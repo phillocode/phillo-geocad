@@ -90,8 +90,6 @@ a.user-chip{text-decoration:none}a.user-chip:hover{text-decoration:underline}.el
 <section class="workspace-section" id="workspace-projects" data-workspace-panel="projects"><h2>Progetti</h2>
 <div class="keybox">
   <div class="project-row"><input id="projectName" aria-label="Nome progetto" type="text" maxlength="120" placeholder="Nome progetto"><button id="projectSave" disabled>Salva</button></div>
-  <div class="project-row"><button id="projectImportTokNav" type="button" onclick="window.open('import-toknav.php','_blank','noopener')">Importa TokNav / T Survey</button></div>
-  <div class="project-row"><button id="projectTokNavPhotos" type="button" onclick="const a=window.GeoCADTokNavState.project?.archive_id;if(a)window.open('photos-toknav.php?archive='+encodeURIComponent(a),'_blank','noopener');else alert('Apri un progetto importato da TokNav per vedere le fotografie.')">Fotografie TokNav</button></div>
   <div class="project-row project-selector"><select id="projectList" aria-label="Progetti salvati" disabled><option value="">Nessun progetto salvato</option></select></div>
   <div class="project-actions"><button id="projectOpen" disabled>Apri</button><button id="projectNew" disabled>Nuovo</button><button id="projectDelete" aria-label="Elimina progetto salvato" title="Elimina il progetto salvato" disabled>Elimina</button></div>
   <div id="projectInfo" class="project-meta">Caricamento progetti…</div>
@@ -2161,4 +2159,4 @@ window.addEventListener('geocad:layout',()=>requestAnimationFrame(()=>{if(map&&w
 <div id="helpGuide" class="help-content"><dl><dt>Progetto</dt><dd>Crea, apri o salva il lavoro. I progetti salvati sono associati al tuo account.</dd><dt>Disegno</dt><dd>Inserisci punti, linee e poligoni. Sul computer fai doppio clic per terminare; sul telefono usa il mirino e il pulsante Termina.</dd><dt>Catasto</dt><dd>Attiva la cartografia, cerca una particella o visualizza i punti fiduciali di un foglio.</dd><dt>Esporta</dt><dd>Porta il lavoro in TokNav oppure scarica punti CSV, disegno DXF e GeoJSON.</dd></dl></div>
 <div id="helpAbout" class="help-content" hidden><div class="help-product">Phillo GeoCAD</div><p>Cartografia, disegno e preparazione dei rilievi.</p><p><strong>Fonti cartografiche</strong><br>Google Maps · Agenzia delle Entrate<br>Indice catastale OnData · CC BY 4.0</p><p>I punti fiduciali mostrano coordinate calcolate da GeoCAD e la relativa classe di precisione; le coordinate non sono ufficiali.</p></div>
 </dialog>
-<script src="/assets/geocad-menu.js?v=20261202-photos-1" defer></script></body></html>
+<script src="/assets/geocad-menu.js?v=20261202-menu-only-1" defer></script></body></html>

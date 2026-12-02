@@ -23,3 +23,7 @@ Ripetere il test fotografico con GD abilitato e senza GD per verificare entrambi
 ## Pulsanti Progetti
 
 Il selettore dei progetti occupa la riga intera. Sotto sono allineati Apri, Nuovo ed Elimina; gli identificativi e le azioni restano quelli del core ufficiale. L’eliminazione continua a richiedere la conferma prevista dall’applicazione.
+
+## Comandi nel menu
+
+Usare Progetto → Importa progetto TokNav / T Survey oppure Progetto → Fotografie TokNav. I due comandi non sono duplicati nel pannello laterale. Le fotografie si riferiscono al progetto TokNav attualmente aperto; per un progetto privo di archivio viene mostrata l’indicazione di aprirne uno importato.

@@ -54,8 +54,12 @@
         else runControl('#projectSave');
       } },
       separator,
-      command('Importa progetto TokNav / T Survey…', '#projectImportTokNav', 'projects', { glyph: 'import' }),
-      command('Fotografie TokNav…', '#projectTokNavPhotos', 'projects', { glyph: 'import' }),
+      { label: 'Importa progetto TokNav / T Survey…', glyph: 'import', action: () => window.open('import-toknav.php', '_blank', 'noopener') },
+      { label: 'Fotografie TokNav…', glyph: 'import', action: () => {
+        const archive = window.GeoCADTokNavState?.project?.archive_id;
+        if (archive) window.open('photos-toknav.php?archive=' + encodeURIComponent(archive), '_blank', 'noopener');
+        else alert('Apri un progetto importato da TokNav per vedere le fotografie.');
+      } },
       command('Importa punti CSV…', '#csvImport', 'drawing', { glyph: 'import' }),
       separator,
       { label: 'Gestisci progetti', action: () => showPanel('projects', 'projectName') }

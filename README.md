@@ -1,6 +1,6 @@
 # Phillo GeoCAD
 
-Versione PHP/cPanel 0.5, aggiornata il 2 dicembre 2026. La base è la copia ufficiale di geocad.rilievogps.it acquisita da cPanel e verificata con due download indipendenti; sono integrate l’importazione TokNav/T Survey, la galleria fotografica e la disposizione Apri / Nuovo / Elimina su una riga.
+Versione PHP/cPanel 0.6, aggiornata il 2 dicembre 2026. La base è la copia ufficiale di geocad.rilievogps.it acquisita da cPanel e verificata con due download indipendenti; sono integrate l’importazione TokNav/T Survey, la galleria fotografica e la disposizione Apri / Nuovo / Elimina su una riga.
 
 Il codice storico HTML/Node/Python è recuperabile dalla cronologia Git precedente all’allineamento cPanel. Il caricamento su GitHub non installa questa versione sul sito pubblico.
 
@@ -24,3 +24,5 @@ Il flusso di importazione e la galleria sono stati verificati nell’area separa
 ## Vercel
 
 Questa versione è destinata al server PHP/cPanel. `vercel.json` disabilita le pubblicazioni automatiche da Git per evitare che la sostituzione del vecchio codice avvii un rilascio sul precedente progetto Vercel. Il sito Vercel già pubblicato non viene rimosso. [Configurazione ufficiale](https://vercel.com/docs/project-configuration/git-configuration).
+
+Importazione TokNav e fotografie sono disponibili esclusivamente nel menu a scomparsa Progetto; il pannello laterale mantiene nome/salvataggio, selettore e Apri / Nuovo / Elimina.
